@@ -31,7 +31,7 @@ RUN npm install -g serve
 # Copy built files
 COPY --from=builder /app/apps/web/dist ./dist
 
-ENV PORT=3000
-EXPOSE $PORT
+EXPOSE 3000
 
-CMD serve -s dist -l $PORT
+# Railway sets PORT env var
+CMD ["sh", "-c", "serve -s dist -l ${PORT:-3000}"]
