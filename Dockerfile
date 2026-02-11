@@ -31,6 +31,7 @@ RUN npm install -g serve
 # Copy built files
 COPY --from=builder /app/apps/web/dist ./dist
 
-EXPOSE 3000
+ENV PORT=3000
+EXPOSE $PORT
 
-CMD ["serve", "-s", "dist", "-l", "3000"]
+CMD serve -s dist -l $PORT
